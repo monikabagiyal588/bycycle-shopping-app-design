@@ -1,0 +1,652 @@
+<html>
+
+<head>
+    <title>Bicycle-shopping-App</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <script>
+
+        function toggleDetails() {
+            const shopping = document.getElementById("shoppingSection");
+            const detail = document.getElementById("detailSection");
+            const cart = document.getElementById("cartSection");
+
+            if (cart && !cart.classList.contains("hidden")) {
+                detail.classList.remove("hidden");
+                cart.classList.add("hidden");
+            } else {
+                shopping.classList.add("hidden");
+                detail.classList.remove("hidden");
+            }
+
+        }
+
+        function toggleCart() {
+            const detail = document.getElementById("detailSection");
+            const cart = document.getElementById("cartSection");
+            detail.classList.add("hidden");
+            cart.classList.remove("hidden");
+
+        }
+        function toggleShopping() {
+            const shopping = document.getElementById("shoppingSection");
+            const cart = document.getElementById("cartSection");
+            const detail = document.getElementById("detailSection");
+            // console.log(detail==true)
+            if (detail && !detail.classList.contains("hidden")) {
+                shopping.classList.remove("hidden");
+                detail.classList.add("hidden");
+            } else if (cart && !cart.classList.contains("hidden")) {
+                shopping.classList.remove("hidden");
+                cart.classList.add("hidden");
+            }
+
+
+        }
+        function increment(index, id, amount) {
+            //Quantity increment 
+            let pricePerItem = [1999.99, 3999.99, 120];
+            const amountText = document.getElementById(amount);
+            const quantityText = document.getElementById(id);
+            quantityText.innerText++;
+
+            //calculate amount
+            const totalAmount = quantityText.innerText * pricePerItem[index];
+            amountText.innerText = '$' + totalAmount.toFixed(2);
+
+            // calculate subtotal
+            subtotal();
+            //calculate total
+            totalcalAmount();
+        }
+        function decrement(index, id, amount) {
+            //Quantity decrement
+            let pricePerItem = [1999.99, 3999.99, 120];
+            const amountText = document.getElementById(amount);
+            const quantityText = document.getElementById(id);
+            if (parseInt(quantityText.innerText) > 1) {
+                quantityText.innerText--;
+            }
+
+            //calculate amount
+            const totalAmount = quantityText.innerText * pricePerItem[index];
+            amountText.innerText = '$' + totalAmount.toFixed(2);
+
+            // calculate subtotal
+            subtotal();
+
+            //calculate total
+            totalcalAmount();
+        }
+
+        //calculate subtotal
+        function subtotal() {
+            const subtotal = document.getElementById('subtotal');
+            const amount1 = Number(document.getElementById('amount1').innerText.replace(/[$,\s]/g, ""));
+            const amount2 = Number(document.getElementById('amount2').innerText.replace(/[$,\s]/g, ""));
+            const amount3 = Number(document.getElementById('amount3').innerText.replace(/[$,\s]/g, ""));
+            return subtotal.innerText = '$' + (amount1 + amount2 + amount3).toFixed(2);
+        }
+        function totalcalAmount() {
+            const discount = Number(document.getElementById('discount').innerText.replace(/[$,%,\s]/g, ""));
+            const totalAmounttext = document.getElementById('totalAmount');
+            const subtotalamt = subtotal().replace(/[$,\s]/g, "");
+            const discountAmount = (subtotalamt * discount) / 100;
+            const total = subtotalamt - discountAmount;
+            totalAmounttext.innerText = '$' + total.toFixed(2);
+        }
+
+        //footer button
+        function footerIconHover(id) {
+
+            const buttons = document.querySelectorAll(".footer-img-btn");
+            const activeClasses = [
+                "h-[60px]",
+                "bg-cover",
+                "bg-center",
+                "bg-no-repeat",
+                "bottom-6",
+                "bg-[url('images/shopping/footer-rectangle.png')]"
+            ];
+
+            buttons.forEach((btn) => {
+                btn.addEventListener("click", () => {
+                    // agar already active hai to kuch mat karo
+                    activeClasses.forEach((cls) => {
+                        if (!btn.classList.contains(cls)) {
+                            btn.classList.add(cls);
+                        }
+                    });
+
+                    // remove active class from all
+                    buttons.forEach((b) => {
+                        b.classList.remove("h-[60px]",
+                            "bg-cover",
+                            "bg-no-repeat",
+                            "bottom-6",
+                            "bg-center",
+                            "bg-[url('images/shopping/footer-rectangle.png')]"
+                        );
+                    });
+                    // add active class to clicked button
+                    btn.classList.add(
+                        "h-[60px]",
+                        "bg-cover",
+                        "bg-no-repeat",
+                        "bottom-6",
+                        "bg-center",
+                        "bg-[url('images/shopping/footer-rectangle.png')]"
+                    );
+                });
+            });
+        }
+    </script>
+    <style>
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+
+        .scrollbar-hide {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    </div>
+
+    <body class="bg-[linear-gradient(126.82deg,_#8BAAD3_4.18%,_#80A3D0_71.98%)] flex justify-center ">
+
+        <!-- Mobile Container -->
+
+        <!-- SHOPPING_SECTION -->
+        <div id="shoppingSection" class="relative min-h-screen flex justify-center p-4 w-full ">
+            <div
+                class=" relative overflow-y-auto overflow-x-hidden max-w-[390px] scrollbar-hide scroll-smooth  w-full  h-[844px] bg-[#242C3B] rounded-[50px] p-4 shadow-2xl m-10 ">
+
+                <div
+                    class="absolute bg-[url('images/shopping/right-rectangle.png')] w-full bg-no-repeat min-h-screen top-1/5 h-200 bg-cover bg-center">
+                </div>
+                <div class="flex flex-col flex-1">
+
+                    <!-- Header -->
+                    <div class="flex justify-between mx-5 "><span
+                            class="text-white text-[15px] font-[600]  leading-[100%] tracking-[-0.3px]">9:41</span>
+                        <div class="flex gap-1">
+                            <img class="" src="images/shopping/cellular_connection.png">
+                            <img class="" src="images/shopping/Wifi.svg">
+                            <img class="" src="images/shopping/bettery.png">
+                        </div>
+                    </div>
+
+                    <div class="flex justify-between items-center  mt-5">
+                        <h2 class="text-white text-[20px] font-[700]">Choose Your Bike</h2>
+
+                        <div
+                            class="bg-[linear-gradient(152.72deg,_#34C8E8_1.7%,_#4E4AF2_114.52%)] p-[1px] shadow-[0px_20px_30px_0px_#10141C,0px_-20px_30px_0px_#2B344580] w-[44px] h-[44px] rounded-[10px]  flex items-center justify-center">
+
+
+                            <img class="w-[20.01px] h-[20px] " src="images/shopping/search-icon.png">
+                        </div>
+                    </div>
+
+                    <!-- Main Card -->
+                    <div class=" relative w-[500px] h-[231px] w-full mt-8">
+                        <div
+                            class=" w-full h-full  bg-[url('images/shopping/bycycle-layout2.png')]  bg-cover bg-center">
+
+                            <img src="images/shopping/bycycle.png"
+                                class=" absolute z-10 inset-0 m-auto w-[316px] my-7" />
+                            <p
+                                class="absolute z-10 bottom-4 ml-[20px] text-[26px] font-[700] font-[Poppins] text-[#FFFFFF99]">
+                                30% Off</p>
+
+                        </div>
+                    </div>
+
+
+                    <!-- <div class="relative overflow-hidden">
+                    <img src="images/shopping/Top Card.png">
+
+                </div> -->
+                    <!-- Categories -->
+                    <div class="z-10 relative ">
+                        <div class="flex gap-5 mb-2  py-5">
+
+                            <button class="w-[50px] h-[50px] rounded-[10px] bg-[linear-gradient(152.72deg,_#34C8E8_1.7%,_#4E4AF2_114.52%)] text-white
+                font-[500] text-[13px]  inset-0 m-auto translate-y-5">All</button>
+                            <button
+                                class="w-[50px] h-[50px] rounded-[10px] bg-[linear-gradient(169.98deg,_#353F54_27.98%,_#222834_81.2%)] translate-y-3">
+                                <img src="images/shopping/subtract.png" class="inset-0 m-auto">
+                            </button>
+                            <button
+                                class="w-[50px] h-[50px] rounded-[10px] bg-[linear-gradient(169.98deg,_#353F54_27.98%,_#222834_81.2%)] translate-y-1">
+                                <img src="images/shopping/Road.png" class="inset-0 m-auto">
+                            </button>
+                            <button
+                                class="w-[50px] h-[50px] rounded-[10px] bg-[linear-gradient(167.4deg,_rgba(54,62,81,0.6)_25.94%,_rgba(25,30,38,0.6)_68.26%)] -translate-y-3">
+                                <img src="images/shopping/Union.png" class="inset-0 m-auto">
+                            </button>
+
+                            <button
+                                class="w-[50px] h-[50px] rounded-[10px] bg-[linear-gradient(167.4deg,_rgba(54,62,81,0.6)_25.94%,_rgba(25,30,38,0.6)_68.26%)] -translate-y-5">
+                                <img src="images/shopping/Union_1.png" class="inset-0 m-auto">
+                            </button>
+                        </div>
+
+
+                        <!-- Products -->
+                        <div class="relative  w-full overflow-hidden cursor-pointer " onclick="toggleDetails()">
+                            <div class="relative grid grid-cols-2 w-full ">
+                                <!-- Card 1 -->
+                                <div
+                                    class=" relative  w-[165px] h-[235px] bg-cover bg-[url('images/shopping/card-rectangle.png')] mt-7">
+                                    <div class="absolute w-full h-full py-8 px-5">
+                                        <div>
+                                            <img src="images/shopping/card1-img.png" class="w-full mt-2" />
+                                        </div>
+                                        <div class="inset-0 m-auto py-4">
+                                            <img src="images/shopping/heart.png" class="absolute top-6 right-5">
+                                            <p class="text-[13px] font-[500] font-[Poppins] text-[#FFFFFF99]">Road Bike
+                                            </p>
+                                            <h3 class="text-[15px] font-[700] text-white">PEUGEOT - LR01</h3>
+                                            <p class="text-[#FFFFFF99] font-[500] text-[13px] mt-1">$ 1999.99</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Card 2 -->
+                                <div
+                                    class="relative max-w-[200px] h-[235px] bg-cover bg-[url('images/shopping/card2-ractangle.png')]">
+                                    <div class="absolute w-full h-full py-8 px-5">
+                                        <div>
+                                            <img src="images/shopping/card2-img.png" class="w-full mt-2" />
+                                        </div>
+                                        <div class="inset-0 m-auto py-4">
+                                            <img src="images/shopping/heart.png"
+                                                class="brightness-0 invert absolute top-6 right-5">
+                                            <p class="text-[13px] font-[500] font-[Poppins] text-[#FFFFFF99]">Road
+                                                Helmet
+                                            </p>
+                                            <h3 class="text-[15px] font-[700] text-white">SMITH - Trade</h3>
+                                            <p class="text-[#FFFFFF99] font-[500] text-[13px] mt-1">$ 120</p>
+
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- Card 3-->
+                                <div
+                                    class="relative     w-[165px] h-[235px]  bg-cover bg-[url('images/shopping/card2-ractangle.png')] mt-2 ">
+                                    <div class="absolute w-full h-full py-8 px-5">
+                                        <div>
+                                            <img src="images/shopping/card1-img.png" class="w-full mt-2" />
+                                        </div>
+                                        <div class="inset-0 m-auto py-4">
+                                            <img src="images/shopping/heart.png" class="absolute top-6 right-5">
+                                            <p class="text-[13px] font-[500] font-[Poppins] text-[#FFFFFF99]">Road Bike
+                                            </p>
+                                            <h3 class="text-[15px] font-[700] text-white">PEUGEOT - LR01</h3>
+                                            <p class="text-[#FFFFFF99] font-[500] text-[13px] mt-1">$ 1999.99</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Card 4 -->
+                                <div
+                                    class="relative max-w-[200px]  h-[235px]  bg-cover bg-[url('images/shopping/card2-ractangle.png')] -top-6">
+                                    <div class="absolute w-full h-full py-8 px-5">
+                                        <div>
+                                            <img src="images/shopping/card4-img.png" class="w-full mt-2" />
+                                        </div>
+
+                                        <div class="inset-0 m-auto py-4">
+                                            <img src="images/shopping/heart.png"
+                                                class=" brightness-0 invert absolute top-6 right-5 text-white ">
+                                            <p class="text-[13px] font-[500] font-[Poppins] text-[#FFFFFF99]">Road Bike
+                                            </p>
+                                            <h3 class="text-[15px] font-[700] text-white">PEUGEOT - LR01</h3>
+                                            <p class="text-[#FFFFFF99] font-[500] text-[13px] mt-1">$ 1999.99</p>
+                                        </div>
+                                    </div>
+
+                                </div>
+
+
+                            </div>
+                        </div>
+
+                    </div>
+
+
+                    <!-- Bottom Navigation -->
+                    <div class=" sticky bottom-0 z-50  ">
+                        <div
+                            class=" sticky bg-[linear-gradient(180deg,_#363E51_-4.83%,_#181C24_116.91%)] w-[385px]  rotate-[-2deg]  z-30  mb-[-20px] ml-[-12px] py-1">
+                            <div class="relative flex flex-col-1  w-full h-full  mt-2">
+                                <button id="footerbtn1"
+                                    class=" footer-img-btn relative mx-2 w-[75px] h-[60px] bg-cover bg-center bg-no-repeat bottom-6 cursor-pointer bg-[url('images/shopping/footer-rectangle.png')]"
+                                    onclick="footerIconHover('footerbtn1')">
+                                    <img src="images/shopping/footer-bicycle.png" class="absolute inset-0 m-auto">
+                                </button>
+                                <button id="footerbtn2"
+                                    class="footer-img-btn relative  w-[75px] h-[49px] cursor-pointer"
+                                    onclick="footerIconHover('footerbtn2')"><img
+                                        src="images/shopping/footer-map.fill.png"
+                                        class="absolute inset-0 m-auto"></button>
+                                <button id="footerbtn3"
+                                    class="footer-img-btn relative  w-[75px] h-[49px] cursor-pointer"
+                                    onclick="footerIconHover('footerbtn3')"><img
+                                        src="images/shopping/footer-cart.fill.png"
+                                        class="absolute inset-0 m-auto"></button>
+                                <button id="footerbtn4"
+                                    class="footer-img-btn relative  w-[75px] h-[49px] cursor-pointer"
+                                    onclick="footerIconHover('footerbtn4')"><img
+                                        src="images/shopping/footer-person.fill.png" class="absolute inset-0 m-auto">
+                                </button>
+                                <button id="footerbtn5"
+                                    class="footer-img-btn relative  w-[75px] h-[49px] cursor-pointer"
+                                    onclick="footerIconHover('footerbtn5')"><img
+                                        src="images/shopping/footer-doc.text.fill.png" class="absolute inset-0 m-auto">
+                                </button>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- END SHOPPING_SECTION -->
+
+        <!-- DETAIL SECTION -->
+        <div id="detailSection" class="relative flex min-h-screen justify-center p-4 w-full hidden">
+            <div
+                class="relative overflow-hidden  max-w-[390px] w-full  h-[844px]  bg-[#242C3B] rounded-[50px] shadow-2xl m-10 ">
+                <div
+                    class="absolute bg-[url('images/shopping/right-rectangle.png')] w-full h-screen -top-[80px] left-[8px]">
+                </div>
+                <div class="relative  mx-2 ">
+                    <div class="py-3"><span
+                            class="text-white text-[15px] font-[600]  leading-[100%] tracking-[-0.3px] mt-5 ml-[21px]">9:41</span>
+
+                    </div>
+                    <div class="flex justify-between items-center  mt-4 w-[245px] mx-3">
+                        <button
+                            class="bg-[linear-gradient(152.72deg,_#34C8E8_1.7%,_#4E4AF2_114.52%)] p-[1px] shadow-[0px_20px_30px_0px_#10141C,0px_-20px_30px_0px_#2B344580] w-[44px] h-[44px] rounded-[10px]  flex items-center justify-center cursor-pointer"
+                            onclick=toggleShopping()>
+
+                            <img src="images/detail/back_arrow.png">
+                        </button>
+                        <h2 class="text-white text-[20px] font-[700]">PEUGEOT - LR01</h2>
+                    </div>
+                    <div class="bycycle-img inset-0 m-8 mb-2">
+                        <img src="images/detail/bycycle.png" />
+
+                    </div>
+                    <div class="flex items-center justify-center">
+                        <img src="images/detail/Dots.png" />
+                    </div>
+                </div>
+                <div
+                    class="relative  max-w-full w-full detail-section rounded-[30px] bg-[linear-gradient(157.91deg,_#353F54_0%,_#222834_58.47%)]">
+                    <div class=" flex  text-[15px] tracking-[0.35px] m-9 ">
+                        <button
+                            class=" relative mt-7 max-w-[133px] w-full font-[700] rounded-[10px]  bg-[#323B4F] text-[#4286EE] py-[10px] mx-[20px] [box-shadow:4px_4px_10px_0px_#252B39_inset,-4px_-4px_10px_0px_#38445A_inset]">Description</button>
+                        <button
+                            class=" relative mt-7 max-w-[142px] w-full bg-[#28303F] py-[10px] rounded-[10px] mx-[20px] text-[#FFFFFF99] [box-shadow:4px_4px_8px_0px_#202633_inset,-4px_-4px_8px_0px_#364055_inset]">Specification</button>
+                    </div>
+
+                    <div class="description  mx-5">
+                        <h1 class="font-[700] text-[17px] text-[#FFFFFF] leading-[100%] tracking-[-0.3px]">
+                            PEUGEOT - LR01</h1>
+                        <p class="mt-2 max-w-[310px] w-full  text-[#FFFFFF99] text-[15px] mt-4 font-[400]">
+                            The LR01 uses the same design as the most iconic bikes from PEUGEOT Cycles' 130-year history
+                            and combines it with agile, dynamic performance that's perfectly suited to navigating
+                            today's cities. As well as a lugged steel frame and iconic PEUGEOT black-and-white chequer
+                            design, this city bike also features a 16-speed Shimano Claris drivetrain.</p>
+                    </div>
+                    <div class="relative    mt-7   bottom-0">
+                        <div
+                            class=" rounded-[50px] bg-[linear-gradient(180deg,rgba(255,255,255,0.2)_0%,rgba(0,0,0,0.2)_69.23%)] bg-[#262E3D] py-7">
+                            <div class="flex justify-between items-center 
+                                 mx-8">
+                                <div>
+                                    <span class="font-[400] text-[24px] leading-[100%] text-[#3D9CEA]">$
+                                        1,999.99</span>
+                                </div>
+                                <div
+                                    class="max-w-[160px] w-full h-[44px] p-[2px] bg-[linear-gradient(154.74deg,_rgba(255, 255, 255, 0.6)_0%,_rgba(0, 0, 0, 0.6)_100%)]">
+                                    <button
+                                        class="w-full h-full bg-[linear-gradient(152.72deg,_#34C8E8_1.7%,_#4E4AF2_114.52%)] text-white rounded-[10px] font-[500] text-[15px] cursor-pointer"
+                                        onclick=toggleCart()>Add
+                                        to Cart</button>.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        <!-- END DETAIL SECTION  -->
+
+        <!-- CART SECTION  -->
+        <div id="cartSection" class=" relative min-h-screen flex justify-center p-4 w-full hidden">
+            <div
+                class="relative overflow-hidden  max-w-[390px] w-full  h-[810px] bg-[#242C3B] rounded-[50px] shadow-2xl m-10 ">
+                <div class="relative  mx-5 py-5">
+                    <!-- Header -->
+                    <div class="flex justify-between mx-5 pb-2 "><span
+                            class="text-white text-[15px] font-[600]  leading-[100%] tracking-[-0.3px]">9:41</span>
+                        <div class="flex gap-1">
+                            <img class="px-2" src="images/shopping/cellular_connection.png">
+                            <img class="" src="images/shopping/Wifi.svg">
+                            <img class="" src="images/shopping/bettery.png">
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-center  mt-5 w-[245px]">
+                        <button
+                            class="bg-[linear-gradient(152.72deg,_#34C8E8_1.7%,_#4E4AF2_114.52%)] p-[1px] shadow-[0px_20px_30px_0px_#10141C,0px_-20px_30px_0px_#2B344580] w-[44px] h-[44px] rounded-[10px]  flex items-center justify-center cursor-pointer"
+                            onclick="toggleDetails()">
+
+                            <img src="images/detail/back_arrow.png">
+                        </button>
+                        <h2 class="text-white text-[20px] font-[700]">My Shopping Cart</h2>
+                    </div>
+                    <!-- 1st card -->
+                    <div class="flex  gap-4 mt-8 border-b-[0.5px] border-[#FFFFFF80]/20">
+                        <!-- Left section -->
+                        <div class="flex  gap-4 mb-4">
+
+                            <div
+                                class="w-[100px] h-[90px] rounded-[20px] bg-[linear-gradient(322.57deg,#363E51_7.8%,#4C5770_91.33%),linear-gradient(125.63deg,rgba(255,255,255,0.2)_7.32%,rgba(0,0,0,0.2)_59.18%)] flex items-center justify-center">
+                                <img src="images/detail/bycycle.png" class="py-[15px] px-[10px]" />
+                            </div>
+                        </div>
+                        <!-- Right section -->
+                        <div class="w-full flex  gap-3">
+                            <div class=" w-full h-full  gap-4 mt-1">
+                                <span class="text-[15px] font-[700] text-[#FFFFFFDE]">PEUGEOT- LR01</span>
+
+                                <div class="flex w-full gap-15 items-center justify-between h-20">
+                                    <div>
+                                        <p id="amount1" class="font-[Poppins] text-[13px] text-[#3C9EEA] mt-3">
+                                            $ 1,999.99
+                                        </p>
+                                    </div>
+                                    <div
+                                        class="flex max-w-[79px] w-full gap-[10px] bg-[#242C3B] rounded-[8px] shadow-[inset_2px_2px_4px_0px_#1E2531,inset_-2px_-2px_4px_0px_#273041] ">
+                                        <!-- Plus -->
+                                        <button
+                                            class="max-w-[24px] w-full h-[24px] border-[0.5px]  border-transparent bg-[linear-gradient(154.74deg,_rgba(255, 255, 255, 0.6)_0%,_rgba(0, 0, 0, 0.6)_100%)] rounded-[8px] bg-gradient-to-b from-[#4F8CFF] to-[#2563EB] flex items-center justify-center border-transparent cursor-pointer"
+                                            onclick="increment('0','qty1','amount1')">
+                                            <img src="images/cart/plus.png" />
+                                        </button>
+
+                                        <!-- Count -->
+
+                                        <span id="qty1"
+                                            class="text-[#FFFFFF99] font-[600] text-[13px] font-[poppins] flex items-center justify-center">1</span>
+
+                                        <!-- Minus -->
+                                        <button class="w-[24px] h-[24px] text-[#FFFFFF99] border-[0.5px] border-transparent 
+bg-[linear-gradient(#2B3448,#2B3448),linear-gradient(141.57deg,rgba(255,255,255,0.2)_6.25%,rgba(0,0,0,0.2)_53.89%)] rounded-[8px] flex items-center justify-center
+ cursor-pointer" onclick="decrement('0','qty1','amount1')">
+                                            <img src="images/cart/remove.png" />
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 2nd card -->
+                    <div class="flex  gap-4 mt-4 border-b-[0.5px] border-[#FFFFFF80]/20">
+                        <!-- Left section -->
+                        <div class="flex  gap-4 mb-4">
+
+                            <div
+                                class="w-[100px] h-[90px] rounded-[20px] bg-[linear-gradient(322.57deg,#363E51_7.8%,#4C5770_91.33%),linear-gradient(125.63deg,rgba(255,255,255,0.2)_7.32%,rgba(0,0,0,0.2)_59.18%)] flex items-center justify-center">
+                                <img src="images/shopping/card4-img.png" class="py-[15px] px-[10px]" />
+                            </div>
+                        </div>
+                        <!-- Right section -->
+                        <div class="w-full flex  gap-3">
+                            <div class=" w-full h-full  gap-4 mt-1">
+                                <span class="text-[15px] font-[700] text-[#FFFFFFDE]">PILOT - CHROMOLY 520</span>
+
+                                <div class="flex w-full gap-15 items-center justify-between h-20">
+                                    <div>
+                                        <p id="amount2" class="font-[Poppins] text-[13px] text-[#3C9EEA] mt-3">
+                                            $ 3,999.99
+                                        </p>
+                                    </div>
+                                    <div
+                                        class="flex max-w-[79px] w-full gap-[10px] bg-[#242C3B] rounded-[8px] shadow-[inset_2px_2px_4px_0px_#1E2531,inset_-2px_-2px_4px_0px_#273041] ">
+                                        <!-- Plus -->
+                                        <button
+                                            class="max-w-[24px] w-full h-[24px] border-[0.5px]  border-transparent bg-[linear-gradient(154.74deg,_rgba(255, 255, 255, 0.6)_0%,_rgba(0, 0, 0, 0.6)_100%)] rounded-[8px] bg-gradient-to-b from-[#4F8CFF] to-[#2563EB] flex items-center justify-center border-transparent cursor-pointer"
+                                            onclick="increment('1','qty2','amount2')">
+                                            <img src="images/cart/plus.png" />
+                                        </button>
+
+                                        <!-- Count -->
+
+                                        <span id="qty2"
+                                            class="text-[#FFFFFF99] font-[600] text-[13px] font-[poppins] flex items-center justify-center">1</span>
+
+                                        <!-- Minus -->
+                                        <button class="w-[24px] h-[24px] text-[#FFFFFF99] border-[0.5px] border-transparent 
+bg-[linear-gradient(#2B3448,#2B3448),linear-gradient(141.57deg,rgba(255,255,255,0.2)_6.25%,rgba(0,0,0,0.2)_53.89%)] rounded-[8px] flex items-center justify-center
+cursor-pointer" onclick="decrement('1','qty2','amount2')">
+                                            <img src="images/cart/remove.png" />
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- 3rd card -->
+                    <div class="flex  gap-4 mt-4 border-b-[0.5px] border-[#FFFFFF80]/20">
+                        <!-- Left section -->
+                        <div class="flex  gap-4 mb-4">
+
+                            <div
+                                class="w-[100px] h-[90px] rounded-[20px] bg-[linear-gradient(322.57deg,#363E51_7.8%,#4C5770_91.33%),linear-gradient(125.63deg,rgba(255,255,255,0.2)_7.32%,rgba(0,0,0,0.2)_59.18%)] flex items-center justify-center">
+                                <img src="images/shopping/card2-img.png" class="py-[15px] px-[10px]" />
+                            </div>
+                        </div>
+                        <!-- Right section -->
+                        <div class="w-full flex  gap-3">
+                            <div class=" w-full h-full  gap-4 mt-1">
+                                <span class="text-[15px] font-[700] text-[#FFFFFFDE]">SMITH - Trade</span>
+
+                                <div class="flex w-full gap-15 items-center justify-between h-20">
+                                    <div>
+                                        <p id="amount3" class="font-[Poppins] text-[13px] text-[#3C9EEA] mt-3">
+                                            $ 120
+                                        </p>
+                                    </div>
+                                    <div
+                                        class="flex max-w-[79px] w-full gap-[10px] bg-[#242C3B] rounded-[8px] shadow-[inset_2px_2px_4px_0px_#1E2531,inset_-2px_-2px_4px_0px_#273041] ">
+                                        <!-- Plus -->
+                                        <button
+                                            class="max-w-[24px] w-full h-[24px] border-[0.5px]  border-transparent bg-[linear-gradient(154.74deg,_rgba(255, 255, 255, 0.6)_0%,_rgba(0, 0, 0, 0.6)_100%)] rounded-[8px] bg-gradient-to-b from-[#4F8CFF] to-[#2563EB] flex items-center justify-center border-transparent cursor-pointer"
+                                            onclick="increment('2','qty3','amount3')">
+                                            <img src="images/cart/plus.png" />
+                                        </button>
+
+                                        <!-- Count -->
+
+                                        <span id="qty3"
+                                            class="text-[#FFFFFF99] font-[600] text-[13px] font-[poppins] flex items-center justify-center">1</span>
+
+                                        <!-- Minus -->
+                                        <button class="w-[24px] h-[24px] text-[#FFFFFF99] border-[0.5px] border-transparent 
+bg-[linear-gradient(#2B3448,#2B3448),linear-gradient(141.57deg,rgba(255,255,255,0.2)_6.25%,rgba(0,0,0,0.2)_53.89%)] rounded-[8px] flex items-center justify-center
+cursor-pointer" onclick="decrement('2','qty3','amount3')">
+                                            <img src="images/cart/remove.png" />
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h2 class="text-center m-5
+                        font-[poppins] text-[15px] text-[#FFFFFF99]">Your cart qualifies for free shipping</h2>
+                    <div
+                        class="rounded-[8px] bg-[#242C3B]  shadow-[4px_10px_30px_0px_#191E29_inset] flex justify-between items-center">
+                        <p class="text-[13px] font-[poppins] text-[#FFFFFF99] m-3">Bike30</p>
+                        <div
+                            class="w-[114px] h-[44px]  bg-[linear-gradient(154.74deg,rgba(255, 255, 255, 0.6)_0%,rgba(0, 0, 0, 0.6)_100%)] ">
+                            <button class="w-full h-full rounded-[10px]  w-full bg-[linear-gradient(152.72deg,#34C8E8_1.7%,#4E4AF2_114.52%)]
+                    font-[700] text-[13px] text-white">Apply</button>
+                        </div>
+                    </div>
+                    <!-- subtotal -->
+                    <div class="flex flex-col mt-4 gap-1">
+                        <div class="flex items-center justify-between ">
+                            <label class="font-[500] text-[#FFFFFFDE] text-[15px] font-[poppins]">Subtotal:</label>
+                            <span id="subtotal" class="text-[#FFFFFF99] text-[15px] font-[poppins]">$6119.99</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <label class="font-[500] text-[#FFFFFFDE] text-[15px] font-[poppins]">Delivery Fee:</label>
+                            <span class="text-[#FFFFFF99] text-[15px] font-[poppins]">$0</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <label class="font-[500] text-[#FFFFFFDE] text-[15px] font-[poppins]">Discount:</label>
+                            <span id="discount" class="text-[#FFFFFF99] text-[15px] font-[poppins]">30%</span>
+                        </div>
+                        <div class="flex items-center justify-between mt-2">
+                            <label class="font-[500] font-[poppins] text-[#FFFFFFDE] text-[15px]">Total:</label>
+                            <span id="totalAmount"
+                                class=" text-[17px] font-[700] text-[#38B8EA] font-[poppins]">$4,283.99</span>
+                        </div>
+                    </div>
+                    <!-- checkout -->
+                    <div
+                        class="flex justify-between items-center inset-0 m-auto mt-5 w-[174px] rounded-[10px] bg-[#242C3B] shadow-[4px_4px_30px_0px_#11161E_inset,_-2px_-2px_8px_0px_#2B3545_inset]">
+                        <button
+                            class="bg-[linear-gradient(152.72deg,_#34C8E8_1.7%,_#4E4AF2_114.52%)] p-[1px] shadow-[0px_20px_30px_0px_#10141C,0px_-20px_30px_0px_#2B344580] w-[44px] h-[44px] rounded-[10px]  flex items-center justify-center cursor-pointer"
+                            onclick="toggleShopping()">
+
+                            <img src="images/cart/forward.png">
+                        </button>
+                        <h2 class="text-[#FFFFFF99] text-[15px] font-[500] font-[poppins] inset-0 m-auto">Checkout</h2>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+        <!-- END CART SECTION  -->
+
+    </body>
+
+
+
+
+</html>
